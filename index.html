@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prince Web Technology Association — Website Design &amp; Development, Pan India</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1D3A;
+    --navy-deep:#060f1f;
+    --blueprint:#2EC4E8;
+    --blueprint-dim:#7FD9EE;
+    --paper:#F5F8FB;
+    --paper-line:#DCE6EF;
+    --amber:#FFB703;
+    --slate:#5C6B7A;
+    --ink:#10233F;
+    --white:#FFFFFF;
+    --radius:10px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+  }
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk', sans-serif;
+    color:var(--navy);
+    line-height:1.2;
+  }
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{text-decoration:none; color:inherit;}
+  img,svg{display:block; max-width:100%;}
+  .container{max-width:1180px; margin:0 auto; padding:0 24px;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:14px 28px; border-radius:6px; font-weight:600; font-size:15px;
+    border:none; cursor:pointer; transition:transform .15s ease, box-shadow .15s ease;
+    font-family:'Space Grotesk',sans-serif;
+  }
+  .btn-primary{background:var(--amber); color:var(--navy-deep);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 20px rgba(255,183,3,.35);}
+  .btn-outline{background:transparent; border:1.5px solid var(--navy); color:var(--navy);}
+  .btn-outline:hover{background:var(--navy); color:var(--white);}
+  .btn-ghost{background:transparent; border:1.5px solid rgba(255,255,255,.5); color:var(--white);}
+  .btn-ghost:hover{background:rgba(255,255,255,.12);}
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace; text-transform:uppercase; letter-spacing:.14em;
+    font-size:12px; color:var(--blueprint); display:flex; align-items:center; gap:10px; margin-bottom:14px;
+  }
+  .eyebrow::before{content:''; width:22px; height:2px; background:var(--blueprint);}
+  section{padding:88px 0;}
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:100; background:rgba(11,29,58,.96); backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:16px 24px; max-width:1180px; margin:0 auto;}
+  .logo{display:flex; align-items:center; gap:10px; color:var(--white); font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:19px;}
+  .logo-mark{width:34px; height:34px; flex-shrink:0;}
+  .nav-links{display:flex; gap:28px; align-items:center;}
+  .nav-links a{color:rgba(255,255,255,.82); font-size:14.5px; font-weight:500;}
+  .nav-links a:hover{color:var(--blueprint);}
+  .nav-cta{display:flex; gap:12px; align-items:center;}
+  .menu-toggle{display:none; background:none; border:none; color:var(--white); font-size:26px; cursor:pointer;}
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      linear-gradient(180deg, rgba(7,19,40,.92), rgba(11,29,58,.96)),
+      repeating-linear-gradient(0deg, rgba(46,196,232,.07) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(90deg, rgba(46,196,232,.07) 0 1px, transparent 1px 40px),
+      var(--navy-deep);
+    color:var(--white);
+    padding:70px 0 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center;}
+  .hero h1{font-size:44px; color:var(--white); margin-bottom:18px; letter-spacing:-.01em;}
+  .hero h1 span{color:var(--blueprint);}
+  .hero p.lead{font-size:17px; color:rgba(255,255,255,.78); max-width:520px; margin-bottom:26px;}
+  .hero-checks{display:flex; flex-direction:column; gap:12px; margin-bottom:30px;}
+  .hero-checks div{display:flex; align-items:center; gap:10px; font-size:14.5px; color:rgba(255,255,255,.9);}
+  .check-dot{width:20px; height:20px; border-radius:50%; background:rgba(46,196,232,.18); border:1px solid var(--blueprint); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .hero-cta-row{display:flex; gap:14px;}
+  /* callback card */
+  .callback-card{
+    background:var(--white); border-radius:var(--radius); padding:26px;
+    box-shadow:0 30px 60px rgba(0,0,0,.35);
+  }
+  .callback-card h3{font-size:17px; margin-bottom:4px;}
+  .callback-card .sub{font-size:13px; color:var(--slate); margin-bottom:18px;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;}
+  .form-row input, .form-row select, .field-full input{
+    width:100%; padding:11px 12px; border:1px solid var(--paper-line); border-radius:6px;
+    font-family:'Inter',sans-serif; font-size:13.5px; background:var(--paper); color:var(--ink);
+  }
+  .field-full{margin-bottom:12px;}
+  .honeypot{display:flex; align-items:center; gap:8px; font-size:11.5px; color:var(--slate); margin-bottom:16px;}
+  .honeypot input{width:14px; height:14px;}
+  .callback-card .btn-primary{width:100%;}
+  /* blueprint hero svg */
+  .blueprint-wrap{position:relative;}
+  .blueprint-svg line, .blueprint-svg rect, .blueprint-svg circle{
+    stroke:var(--blueprint); stroke-width:1.4; fill:none;
+  }
+  .blueprint-svg .fill-panel{fill:rgba(46,196,232,.08);}
+  .draw{stroke-dasharray:600; stroke-dashoffset:600; animation:draw 2.2s ease forwards;}
+  .draw2{animation-delay:.3s;}
+  .draw3{animation-delay:.6s;}
+  .draw4{animation-delay:.9s;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @media (prefers-reduced-motion:reduce){ .draw{animation:none; stroke-dashoffset:0;} }
+  /* ---------- BREADCRUMB ---------- */
+  .breadcrumb{background:var(--white); border-bottom:1px solid var(--paper-line); font-size:13px; color:var(--slate); padding:12px 0;}
+  .breadcrumb a{color:var(--slate);}
+  .breadcrumb strong{color:var(--navy);}
+  /* ---------- INTRO ---------- */
+  .intro-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:56px; align-items:start;}
+  .intro-grid h2{font-size:30px; margin-bottom:18px;}
+  .intro-grid p{color:var(--slate); margin-bottom:16px; font-size:15.5px;}
+  .intro-grid strong{color:var(--ink);}
+  .vision-box{
+    background:var(--navy); color:var(--white); border-radius:var(--radius); padding:26px;
+    border-left:4px solid var(--amber);
+  }
+  .vision-box h4{color:var(--blueprint); font-size:13px; text-transform:uppercase; letter-spacing:.1em; margin-bottom:10px;}
+  .vision-box p{color:rgba(255,255,255,.85); font-size:14.5px;}
+  .blueprint-frame{
+    border:1px solid var(--paper-line); border-radius:var(--radius); padding:30px;
+    background:repeating-linear-gradient(0deg, rgba(11,29,58,.035) 0 1px, transparent 1px 26px),
+               repeating-linear-gradient(90deg, rgba(11,29,58,.035) 0 1px, transparent 1px 26px);
+    margin-top:24px;
+  }
+  /* ---------- SERVICES ---------- */
+  .services{background:var(--white);}
+  .services-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:56px; align-items:center;}
+  .service-tags{display:flex; flex-wrap:wrap; gap:10px; margin:20px 0 26px;}
+  .service-tag{
+    font-family:'JetBrains Mono',monospace; font-size:12.5px; padding:7px 13px; border-radius:20px;
+    background:rgba(46,196,232,.1); color:var(--navy); border:1px solid rgba(46,196,232,.35);
+  }
+  .service-visual{
+    background:var(--navy); border-radius:var(--radius); padding:34px; position:relative; overflow:hidden;
+  }
+  /* ---------- NEEDS GRID ---------- */
+  .needs{background:var(--paper);}
+  .needs-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-top:36px;}
+  .need-card{
+    background:var(--white); border:1px solid var(--paper-line); border-radius:8px; padding:18px 14px;
+    text-align:center; font-size:13px; font-weight:600; color:var(--ink);
+  }
+  .need-card .icn{
+    width:38px; height:38px; margin:0 auto 10px; border-radius:8px; background:rgba(46,196,232,.12);
+    display:flex; align-items:center; justify-content:center; color:var(--blueprint);
+  }
+  /* ---------- BENEFITS ---------- */
+  .benefits{background:var(--white);}
+  .benefit-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px; margin-top:36px;}
+  .benefit-card{
+    border:1px solid var(--paper-line); border-radius:var(--radius); padding:24px; display:flex; gap:16px;
+    transition:box-shadow .2s ease, transform .2s ease;
+  }
+  .benefit-card:hover{box-shadow:0 14px 34px rgba(11,29,58,.08); transform:translateY(-2px);}
+  .benefit-icn{
+    width:44px; height:44px; border-radius:10px; background:var(--navy); color:var(--blueprint);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .benefit-card h4{font-size:16px; margin-bottom:6px;}
+  .benefit-card p{font-size:14px; color:var(--slate);}
+  /* ---------- PRICING ---------- */
+  .pricing{background:var(--paper);}
+  .pricing-table{width:100%; border-collapse:collapse; margin-top:30px; background:var(--white); border-radius:var(--radius); overflow:hidden; box-shadow:0 4px 20px rgba(11,29,58,.06);}
+  .pricing-table th{background:var(--navy); color:var(--white); text-align:left; padding:14px 18px; font-size:13px; font-family:'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:.06em;}
+  .pricing-table td{padding:16px 18px; border-bottom:1px solid var(--paper-line); font-size:14px; color:var(--ink); vertical-align:top;}
+  .pricing-table tr:last-child td{border-bottom:none;}
+  .pkg-name{font-weight:700; color:var(--navy); font-family:'Space Grotesk',sans-serif;}
+  .price{font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--navy); white-space:nowrap;}
+  .addon-table{margin-top:44px;}
+  .pricing-note{font-size:13px; color:var(--slate); margin-top:14px;}
+  /* ---------- WHY ---------- */
+  .why-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:56px; align-items:center;}
+  .why-visual{
+    background:var(--navy); border-radius:var(--radius); padding:34px; color:var(--white);
+  }
+  .stat-row{display:flex; gap:28px; margin-top:26px; flex-wrap:wrap;}
+  .stat{}
+  .stat .num{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:30px; color:var(--navy);}
+  .stat .lbl{font-size:12.5px; color:var(--slate); text-transform:uppercase; letter-spacing:.06em;}
+  /* ---------- TESTIMONIALS ---------- */
+  .testimonials{background:var(--navy); color:var(--white);}
+  .testimonials .eyebrow{color:var(--blueprint);}
+  .testimonials h2{color:var(--white); text-align:center; margin-bottom:8px;}
+  .testi-sub{text-align:center; color:rgba(255,255,255,.6); font-size:13.5px; margin-bottom:40px;}
+  .testi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .testi-card{
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:var(--radius); padding:26px;
+  }
+  .testi-card p{font-size:14.5px; color:rgba(255,255,255,.85); margin-bottom:20px;}
+  .testi-person{display:flex; align-items:center; gap:12px;}
+  .avatar{
+    width:42px; height:42px; border-radius:50%; background:var(--blueprint); color:var(--navy-deep);
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-family:'Space Grotesk',sans-serif; flex-shrink:0;
+  }
+  .testi-person .name{font-weight:600; font-size:14px;}
+  .testi-person .role{font-size:12px; color:rgba(255,255,255,.55);}
+  /* ---------- BLOG ---------- */
+  .blog-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:36px;}
+  .blog-card{border:1px solid var(--paper-line); border-radius:var(--radius); overflow:hidden; background:var(--white);}
+  .blog-thumb{height:130px; background:linear-gradient(135deg,var(--navy),var(--blueprint)); position:relative;}
+  .blog-body{padding:18px;}
+  .blog-body h4{font-size:15px; margin-bottom:8px;}
+  .blog-date{font-size:12px; color:var(--amber); font-family:'JetBrains Mono',monospace;}
+  /* ---------- CTA STRIP ---------- */
+  .cta-strip{background:var(--amber); text-align:center;}
+  .cta-strip h2{font-size:26px; margin-bottom:10px;}
+  .cta-strip p{color:var(--navy-deep); margin-bottom:24px; font-size:15px;}
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--navy-deep); color:rgba(255,255,255,.7); padding:60px 0 24px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:36px; margin-bottom:40px;}
+  .footer-grid h4{color:var(--white); font-size:14px; margin-bottom:16px; text-transform:uppercase; letter-spacing:.06em; font-family:'JetBrains Mono',monospace;}
+  .footer-grid a{display:block; color:rgba(255,255,255,.65); font-size:13.5px; margin-bottom:10px;}
+  .footer-grid a:hover{color:var(--blueprint);}
+  .footer-logo{display:flex; align-items:center; gap:10px; color:var(--white); font-weight:700; font-family:'Space Grotesk',sans-serif; font-size:18px; margin-bottom:12px;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.1); padding-top:22px; display:flex; justify-content:space-between; font-size:12.5px; color:rgba(255,255,255,.45); flex-wrap:wrap; gap:10px;}
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .nav-links, .nav-cta .btn-outline{display:none;}
+    .menu-toggle{display:block;}
+    .hero-grid, .intro-grid, .services-grid, .why-grid{grid-template-columns:1fr;}
+    .needs-grid{grid-template-columns:repeat(2,1fr);}
+    .benefit-grid, .testi-grid, .blog-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .hero h1{font-size:32px;}
+    section{padding:60px 0;}
+    .form-row{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#home" class="logo">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none">
+        <rect x="3" y="3" width="34" height="34" rx="6" stroke="#2EC4E8" stroke-width="2"/>
+        <path d="M11 27V13h6.5a4.5 4.5 0 0 1 0 9H13" stroke="#FFB703" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M23 27l4-14 4 14" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Prince Web Technology Association
+    </a>
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#why">Why Us</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#blog">Blog</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-ghost" style="padding:10px 18px; font-size:13.5px;">Get Quote</a>
+    </div>
+    <button class="menu-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow" style="color:var(--blueprint);">WEBSITE DESIGN &amp; DEVELOPMENT · PAN INDIA</div>
+      <h1>Websites Engineered Like <span>Blueprints</span> — Every Section Planned Before It's Built</h1>
+      <p class="lead">Prince Web Technology Association designs and develops fast, mobile-ready, search-friendly websites for businesses across India — from the first wireframe to the live site.</p>
+      <div class="hero-checks">
+        <div><span class="check-dot">✓</span> Build a website that reflects your brand</div>
+        <div><span class="check-dot">✓</span> Turn visitors into paying customers</div>
+        <div><span class="check-dot">✓</span> Reach customers anywhere in India</div>
+        <div><span class="check-dot">✓</span> Launch on time, with support after</div>
+      </div>
+      <div class="hero-cta-row">
+        <a href="#contact" class="btn btn-primary">Get a Free Quote</a>
+        <a href="#pricing" class="btn btn-ghost">See Pricing</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="callback-card">
+        <h3>Get a Call Back in One Click</h3>
+        <div class="sub">Tell us about your project — our team replies within 24 hours.</div>
+        <form onsubmit="event.preventDefault(); alert('Thanks! This is a demo form — connect it to your email or CRM to go live.');">
+          <div class="form-row">
+            <input type="text" placeholder="Full Name*" required>
+            <input type="email" placeholder="Email Address*" required>
+          </div>
+          <div class="form-row">
+            <input type="tel" placeholder="Mobile Number*" required>
+            <input type="text" placeholder="Company Name">
+          </div>
+          <div class="form-row">
+            <input type="text" placeholder="City*" required>
+            <select>
+              <option value="">Select Service*</option>
+              <option>Business Website</option>
+              <option>E-Commerce Website</option>
+              <option>Portfolio / Personal Website</option>
+              <option>Website Redesign</option>
+              <option>Landing Page</option>
+            </select>
+          </div>
+          <label class="honeypot"><input type="checkbox"> If you are a HUMAN please leave this blank.**</label>
+          <button type="submit" class="btn btn-primary">Get Started</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BREADCRUMB ================= -->
+<div class="breadcrumb">
+  <div class="container"><a href="#home">Home</a> &nbsp;›&nbsp; <strong>Services</strong></div>
+</div>
+
+<!-- ================= INTRO ================= -->
+<section id="about">
+  <div class="container intro-grid">
+    <div>
+      <div class="eyebrow">ABOUT US</div>
+      <h2>Prince Web Technology Association: Website Design &amp; Development, Pan India</h2>
+      <p>Every business, whether based in a metro city or a small town, needs a website that says who they are before a customer ever calls. <strong>Prince Web Technology Association</strong> exists to build exactly that — websites that are planned like a blueprint, built with clean code, and tested before they ever go live.</p>
+      <p>We design and develop <strong>responsive, fast-loading, search-friendly websites</strong> that work as well on a phone as they do on a laptop. From the first sketch of your homepage to the final line of code, our process is structured, transparent, and built around your business goals — not a template we reuse for everyone.</p>
+      <a href="#contact" class="btn btn-outline">Get a Quote →</a>
+    </div>
+    <div>
+      <div class="vision-box">
+        <h4>Our Vision</h4>
+        <p>"A well-built website for every business — from a solo entrepreneur in a small town to a growing company in a metro city, regardless of size or budget."</p>
+      </div>
+      <div class="blueprint-frame">
+        <div class="blueprint-wrap">
+          <svg class="blueprint-svg" viewBox="0 0 300 200" width="100%">
+            <rect x="10" y="10" width="280" height="180" rx="4" class="draw"/>
+            <rect x="10" y="10" width="280" height="34" class="fill-panel draw draw2"/>
+            <line x1="30" y1="27" x2="90" y2="27" class="draw draw2"/>
+            <circle cx="270" cy="27" r="7" class="draw draw2"/>
+            <rect x="24" y="60" width="120" height="70" rx="3" class="draw draw3"/>
+            <line x1="34" y1="75" x2="134" y2="75" class="draw draw3"/>
+            <line x1="34" y1="90" x2="110" y2="90" class="draw draw3"/>
+            <line x1="34" y1="105" x2="120" y2="105" class="draw draw3"/>
+            <rect x="156" y="60" width="120" height="70" rx="3" class="draw draw4"/>
+            <circle cx="216" cy="95" r="22" class="draw draw4"/>
+            <line x1="24" y1="150" x2="276" y2="150" class="draw draw4"/>
+            <line x1="24" y1="164" x2="200" y2="164" class="draw draw4"/>
+            <line x1="24" y1="176" x2="150" y2="176" class="draw draw4"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="services" id="services">
+  <div class="container services-grid">
+    <div>
+      <div class="eyebrow">WHAT WE BUILD</div>
+      <h2 style="font-size:28px; margin-bottom:16px;">Website Design &amp; Development Services Across India</h2>
+      <p style="color:var(--slate); font-size:15.5px; margin-bottom:6px;">Whether you're launching your first website or replacing one that isn't performing, we handle it end to end — design, development, content placement, and a smooth handover.</p>
+      <div class="service-tags">
+        <span class="service-tag">Business Websites</span>
+        <span class="service-tag">E-Commerce Stores</span>
+        <span class="service-tag">Portfolio Sites</span>
+        <span class="service-tag">Landing Pages</span>
+        <span class="service-tag">Website Redesign</span>
+        <span class="service-tag">On-Page SEO Setup</span>
+        <span class="service-tag">Ongoing Maintenance</span>
+      </div>
+      <a href="#contact" class="btn btn-primary">Order Now</a>
+    </div>
+    <div class="service-visual">
+      <svg viewBox="0 0 240 220" width="100%">
+        <rect x="15" y="15" width="210" height="140" rx="6" fill="none" stroke="#2EC4E8" stroke-width="1.6"/>
+        <rect x="15" y="15" width="210" height="26" rx="6" fill="rgba(46,196,232,.15)"/>
+        <circle cx="30" cy="28" r="4" fill="#FFB703"/>
+        <circle cx="44" cy="28" r="4" fill="#2EC4E8"/>
+        <circle cx="58" cy="28" r="4" fill="#ffffff"/>
+        <rect x="28" y="55" width="90" height="10" rx="2" fill="#2EC4E8"/>
+        <rect x="28" y="72" width="150" height="6" rx="2" fill="rgba(255,255,255,.4)"/>
+        <rect x="28" y="84" width="120" height="6" rx="2" fill="rgba(255,255,255,.4)"/>
+        <rect x="28" y="102" width="60" height="22" rx="4" fill="#FFB703"/>
+        <rect x="150" y="55" width="60" height="70" rx="4" fill="none" stroke="#2EC4E8" stroke-width="1.4"/>
+        <line x1="20" y1="180" x2="220" y2="180" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+        <text x="20" y="205" fill="rgba(255,255,255,.6)" font-size="11" font-family="JetBrains Mono, monospace">design → build → launch → support</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEEDS GRID ================= -->
+<section class="needs">
+  <div class="container">
+    <div class="eyebrow">STANDARDS WE BUILD TO</div>
+    <h2 style="font-size:26px;">What Every Website Needs to Actually Work</h2>
+    <div class="needs-grid">
+      <div class="need-card"><div class="icn">▢</div>Responsive Design</div>
+      <div class="need-card"><div class="icn">⏱</div>Fast Loading</div>
+      <div class="need-card"><div class="icn">◎</div>SEO Friendly</div>
+      <div class="need-card"><div class="icn">≡</div>Clear Navigation</div>
+      <div class="need-card"><div class="icn">▲</div>Page Speed Score</div>
+      <div class="need-card"><div class="icn">✎</div>Clean Design</div>
+      <div class="need-card"><div class="icn">⚙</div>Full Functionality</div>
+      <div class="need-card"><div class="icn">◐</div>Easy Usability</div>
+      <div class="need-card"><div class="icn">→</div>Clear Call-To-Action</div>
+      <div class="need-card"><div class="icn">⬡</div>Cross-Browser Support</div>
+      <div class="need-card"><div class="icn">◉</div>Social Media Linking</div>
+      <div class="need-card"><div class="icn">🔒</div>Secured HTTPS</div>
+      <div class="need-card"><div class="icn">✓</div>Console Verification</div>
+      <div class="need-card"><div class="icn">▥</div>Google Analytics</div>
+      <div class="need-card"><div class="icn">✦</div>Original Content</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BENEFITS ================= -->
+<section class="benefits" id="why">
+  <div class="container">
+    <div class="eyebrow">WHY WORK WITH US</div>
+    <h2 style="font-size:28px;">Benefits of Partnering with Prince Web Technology Association</h2>
+    <div class="benefit-grid">
+      <div class="benefit-card">
+        <div class="benefit-icn">◈</div>
+        <div><h4>Understanding Businesses Across India</h4><p>From small-town shops to city-based companies, we design sites that match how your real customers browse and buy.</p></div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icn">◫</div>
+        <div><h4>Custom-Built, Not Templated</h4><p>Every site is planned around your business type and goals, whether that's showcasing services or selling products online.</p></div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icn">⌘</div>
+        <div><h4>Solid Technical Foundation</h4><p>Clean code, current web standards, and a build process that keeps your site fast and reliable as it grows.</p></div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icn">◭</div>
+        <div><h4>Design That Keeps Visitors Around</h4><p>Clear layouts and simple navigation that make it easy for visitors to find what they need — and take action.</p></div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icn">⟳</div>
+        <div><h4>Support After Launch</h4><p>Websites need upkeep. We handle updates, fixes, and monitoring so you can focus on running your business.</p></div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icn">▲</div>
+        <div><h4>Search Visibility Built In</h4><p>On-page SEO and performance optimisation from day one, so your site is ready to be found, not just seen.</p></div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icn">☐</div>
+        <div><h4>Clear Project Management</h4><p>Defined milestones and honest timelines, so you always know what stage your website is at.</p></div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icn">₹</div>
+        <div><h4>Pricing That Fits Your Budget</h4><p>Transparent packages for startups, growing businesses, and established companies — no hidden costs.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="eyebrow">PACKAGES</div>
+    <h2 style="font-size:28px;">How Much Does a Website Cost in 2026?</h2>
+    <p style="color:var(--slate); max-width:680px; margin-top:10px; font-size:15px;">Pricing depends on the number of pages, features, and how much custom design or development your project needs. These are starting ranges for businesses across India — final quotes are based on your exact requirements.</p>
+
+    <table class="pricing-table">
+      <thead><tr><th>Package</th><th>Description</th><th>Price (INR)</th></tr></thead>
+      <tbody>
+        <tr><td class="pkg-name">Starter Website</td><td>A clean 4–5 page site for small businesses and professionals — home, about, services, contact.</td><td class="price">₹7,999 – ₹19,999</td></tr>
+        <tr><td class="pkg-name">Business Website</td><td>A fuller multi-page site with custom design, blog section, and lead-capture forms.</td><td class="price">₹19,999 – ₹49,999</td></tr>
+        <tr><td class="pkg-name">E-Commerce Website</td><td>An online store with product catalogue, cart, payment gateway, and order management.</td><td class="price">₹39,999 – ₹1,49,999</td></tr>
+        <tr><td class="pkg-name">Custom Web Application</td><td>A tailored web app with logins, dashboards, or custom backend functionality.</td><td class="price">On Request</td></tr>
+        <tr><td class="pkg-name">Website Redesign</td><td>Refreshing an existing website's design, speed, and mobile experience without losing your SEO.</td><td class="price">₹14,999 – ₹59,999</td></tr>
+      </tbody>
+    </table>
+
+    <table class="pricing-table addon-table">
+      <thead><tr><th>Add-On</th><th>What It Covers</th><th>Price (INR)</th></tr></thead>
+      <tbody>
+        <tr><td class="pkg-name">Domain</td><td>Registering your unique web address (e.g. yourbusiness.com / .in).</td><td class="price">₹500 – ₹1,500 / yr</td></tr>
+        <tr><td class="pkg-name">Hosting</td><td>Reliable hosting with room to grow — no surprise limits as your traffic increases.</td><td class="price">₹2,000 – ₹9,000 / yr</td></tr>
+        <tr><td class="pkg-name">SSL Certificate</td><td>Encrypts data between your site and visitors, shown as the padlock/HTTPS in browsers.</td><td class="price">₹1,500 / yr</td></tr>
+        <tr><td class="pkg-name">Maintenance</td><td>Ongoing updates, monitoring, and quick fixes to keep your site running smoothly.</td><td class="price">₹1,500 – ₹4,000 / mo</td></tr>
+      </tbody>
+    </table>
+    <p class="pricing-note">*Prices are indicative starting ranges as of 2026 and vary by project scope. Contact us for a fixed quote.</p>
+  </div>
+</section>
+
+<!-- ================= WHY US DETAIL ================= -->
+<section class="why-detail">
+  <div class="container why-grid">
+    <div>
+      <div class="eyebrow">OUR APPROACH</div>
+      <h2 style="font-size:28px;">Why Businesses Choose Prince Web Technology Association</h2>
+      <p style="color:var(--slate); font-size:15px; margin-top:10px;">We treat every website like a piece of engineering — planned before it's built, tested before it's shipped. Our focus stays on user experience, performance, and design that holds up as your business grows, backed by clear communication at every stage of the project.</p>
+      <div class="stat-row">
+        <div class="stat"><div class="num">100%</div><div class="lbl">Mobile Responsive</div></div>
+        <div class="stat"><div class="num">24h</div><div class="lbl">Response Time</div></div>
+        <div class="stat"><div class="num">Pan-India</div><div class="lbl">Clients Served</div></div>
+      </div>
+    </div>
+    <div class="why-visual">
+      <svg viewBox="0 0 220 180" width="100%">
+        <circle cx="110" cy="90" r="60" fill="none" stroke="#2EC4E8" stroke-width="1.4"/>
+        <circle cx="110" cy="90" r="40" fill="none" stroke="#2EC4E8" stroke-width="1" stroke-dasharray="4 4"/>
+        <path d="M85 90 L102 107 L138 71" fill="none" stroke="#FFB703" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="110" y="165" text-anchor="middle" fill="rgba(255,255,255,.6)" font-size="11" font-family="JetBrains Mono, monospace">quality, checked at every stage</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="eyebrow" style="justify-content:center;">CLIENT FEEDBACK</div>
+    <h2>What Clients Say</h2>
+    <p class="testi-sub">Sample testimonials — replace with quotes from your own clients once you have them.</p>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <p>"They kept us updated at every stage and delivered our business website well before the deadline. Communication was clear throughout."</p>
+        <div class="testi-person"><div class="avatar">RS</div><div><div class="name">Rohit Sharma</div><div class="role">Owner, Local Retail Business</div></div></div>
+      </div>
+      <div class="testi-card">
+        <p>"I wasn't sure what I needed for my online store, but the team explained every step and built something that actually converts visitors."</p>
+        <div class="testi-person"><div class="avatar">AV</div><div><div class="name">Anjali Verma</div><div class="role">Founder, D2C Brand</div></div></div>
+      </div>
+      <div class="testi-card">
+        <p>"Professional, on-time, and easy to work with. Our new website loads faster and looks far more credible to customers."</p>
+        <div class="testi-person"><div class="avatar">MK</div><div><div class="name">Manish Kapoor</div><div class="role">Director, Services Company</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BLOG ================= -->
+<section id="blog">
+  <div class="container">
+    <div class="eyebrow">BLOG &amp; INSIGHTS</div>
+    <h2 style="font-size:26px;">Resources for Growing Your Business Online</h2>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-thumb"></div>
+        <div class="blog-body"><h4>How Much Should a Small Business Website Cost in India?</h4><div class="blog-date">Sample post</div></div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb"></div>
+        <div class="blog-body"><h4>5 Signs Your Website Needs a Redesign</h4><div class="blog-date">Sample post</div></div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb"></div>
+        <div class="blog-body"><h4>Website vs. Social Media Page: Why You Need Both</h4><div class="blog-date">Sample post</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA STRIP ================= -->
+<section class="cta-strip" id="contact">
+  <div class="container">
+    <h2>Ready to Build Your Website?</h2>
+    <p>Tell us about your business and we'll get back to you with a clear plan and pricing.</p>
+    <a href="#home" class="btn" style="background:var(--navy); color:var(--white);">Request a Free Quote</a>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Prince Web Technology Association</div>
+        <p style="font-size:13.5px; color:rgba(255,255,255,.6); max-width:280px;">Website design and development for businesses across India — planned like a blueprint, built to last.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#about">About Us</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#testimonials">Testimonials</a>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a href="#services">Business Websites</a>
+        <a href="#services">E-Commerce Websites</a>
+        <a href="#services">Website Redesign</a>
+        <a href="#services">Landing Pages</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:info@princewebtech.example">info@princewebtech.example</a>
+        <a href="tel:+910000000000">+91 00000 00000</a>
+        <a href="#">Serving clients Pan India</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Prince Web Technology Association. All rights reserved.</span>
+      <span>Placeholder contact details — update with your real email &amp; phone number.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
